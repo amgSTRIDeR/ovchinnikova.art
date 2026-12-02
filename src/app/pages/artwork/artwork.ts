@@ -3,12 +3,12 @@ import {ActivatedRoute, RouterLink} from '@angular/router';
 import {Meta, Title} from '@angular/platform-browser';
 
 import {Artwork, getArtwork,} from '../../data/artworks.data';
-import {NgOptimizedImage} from '@angular/common';
 import {ImageFadeDirective} from '../../directives/image-fade.directive';
+import {ARTWORK_DETAIL_IMAGE_SIZES, artworkImageSrcset} from '../../data/artwork-images';
 
 @Component({
   selector: 'app-artwork',
-  imports: [RouterLink, NgOptimizedImage, ImageFadeDirective],
+  imports: [RouterLink, ImageFadeDirective],
   templateUrl: './artwork.html',
   styleUrl: './artwork.scss',
   host: {
@@ -17,6 +17,7 @@ import {ImageFadeDirective} from '../../directives/image-fade.directive';
 })
 export class ArtworkPage {
   isFullScreen = false;
+  readonly detailImageSizes = ARTWORK_DETAIL_IMAGE_SIZES;
   readonly artwork?: Artwork;
   private readonly route = inject(ActivatedRoute);
   private readonly title = inject(Title);
@@ -47,5 +48,9 @@ export class ArtworkPage {
 
   closeFullscreen(): void {
     this.isFullScreen = false;
+  }
+
+  imageSrcset(src: string): string {
+    return artworkImageSrcset(src);
   }
 }

@@ -6,9 +6,11 @@
         <img (click)="openFullscreen()"
              appImageFade
              [alt]="artwork.alt"
-             [fill]="true"
-             [ngSrc]="artwork.image"
-             [priority]="true"
+             [attr.sizes]="detailImageSizes"
+             [attr.srcset]="imageSrcset(artwork.image)"
+             [src]="artwork.image.replace('.webp', '-1100w.webp')"
+             fetchpriority="high"
+             loading="eager"
              class="artwork-image"
         >
       </div>
@@ -16,7 +18,12 @@
     @if (isFullScreen) {
       <img (click)="closeFullscreen()"
            appImageFade
-           [alt]="artwork.alt" [fill]="true" [ngSrc]="artwork.image" [priority]="true"
+           [alt]="artwork.alt"
+           [attr.sizes]="'100vw'"
+           [attr.srcset]="imageSrcset(artwork.image)"
+           [src]="artwork.image.replace('.webp', '-1100w.webp')"
+           fetchpriority="high"
+           loading="eager"
            class="artwork-image-fullscreen"/>
     }
     <div class="artwork-content">
