@@ -60,6 +60,17 @@
     color: $muted;
   }
 
+  .cv-row a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      color: $muted;
+    }
+  }
+
   @media (width <= 1100px) {
     .section-head h1 {
       font-size: 58px;
