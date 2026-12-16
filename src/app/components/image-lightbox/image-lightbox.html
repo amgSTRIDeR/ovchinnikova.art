@@ -1,0 +1,98 @@
+<div class="lightbox-thumbnails" role="group" [attr.aria-label]="ariaLabel">
+  @for (image of images; track image.src; let index = $index) {
+    <button
+      class="lightbox-thumbnail"
+      type="button"
+      [attr.aria-label]="'Open ' + image.label"
+      (click)="open(index)"
+    >
+      <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async" />
+    </button>
+  }
+</div>
+
+@if (isOpen) {
+  <div
+    class="lightbox-overlay"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+    (click)="close()"
+  >
+    <div
+      #dialog
+      class="lightbox-dialog"
+      [class.single-image]="images.length === 1"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="ariaLabel"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="lightbox-close"
+        type="button"
+        data-dialog-close
+        aria-label="Close image gallery"
+        (click)="close()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
+      @if (images.length > 1) {
+        <button
+          class="lightbox-arrow lightbox-arrow-prev"
+          type="button"
+          aria-label="Previous image"
+          (click)="previous()"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+      }
+
+      <div class="lightbox-stage">
+        <img
+          [src]="activeImage.src"
+          [alt]="activeImage.alt"
+          decoding="async"
+          loading="eager"
+        />
+        <p class="lightbox-caption">{{ activeImage.label }}</p>
+      </div>
+
+      @if (images.length > 1) {
+        <button
+          class="lightbox-arrow lightbox-arrow-next"
+          type="button"
+          aria-label="Next image"
+          (click)="next()"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="lightbox-footer">
+          <span class="lightbox-count" aria-live="polite">
+            {{ activeIndex + 1 }} / {{ images.length }}
+          </span>
+
+          <div
+            class="lightbox-dialog-thumbnails"
+            role="group"
+            [attr.aria-label]="'Choose an image in ' + ariaLabel"
+          >
+            @for (image of images; track image.src; let index = $index) {
+              <button
+                class="lightbox-thumbnail"
+                [class.active]="index === activeIndex"
+                type="button"
+                [attr.aria-label]="'Show ' + image.label"
+                [attr.aria-current]="index === activeIndex ? 'true' : null"
+                (click)="select(index)"
+              >
+                <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async" />
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

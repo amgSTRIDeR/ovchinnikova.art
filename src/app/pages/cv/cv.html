@@ -7,18 +7,68 @@
 
     <section class="cv-group">
       <h2>Selected Exhibitions &amp; Projects</h2>
-      <div class="cv-row">
-        <div>2026</div>
-        <div>
-          Wings, Birds and Flight Exhibition —
-          <a href="https://www.no35gallery.co.uk/group-exhibitions/wing-3" target="_blank" rel="noopener noreferrer">
-            No. 35 Gallery
-          </a>
+      <div class="cv-row exhibition-row">
+        <div class="exhibition-date">2026</div>
+        <div class="exhibition-content">
+          <div class="exhibition-copy">
+            <div class="exhibition-name">Wings, Birds and Flight Exhibition</div>
+            <div class="exhibition-gallery-name">No. 35 Gallery</div>
+            <div class="exhibition-subtitle">International online group exhibition · Vol. 2</div>
+            <a
+              class="exhibition-link"
+              href="https://www.no35gallery.co.uk/group-exhibitions/wing-3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View exhibition
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="exhibition-proof">
+            <app-image-lightbox
+              [images]="exhibitionImages"
+              ariaLabel="Wings, Birds and Flight exhibition documentation"
+            />
+          </div>
         </div>
       </div>
-      <div class="cv-row">
-        <div>2026</div>
-        <div>Beyond Boundaries — online exhibition presented by JustArt Collective</div>
+      <div class="cv-row exhibition-row">
+        <div class="exhibition-date">2026</div>
+        <div class="exhibition-content">
+          <div class="exhibition-copy">
+            <div class="exhibition-name">Beyond Boundaries</div>
+            <div class="exhibition-gallery-name">JustArt Collective</div>
+            <div class="exhibition-subtitle">International online group exhibition</div>
+            <div class="exhibition-dates">20 September – 20 October 2026</div>
+            <div class="exhibition-links">
+              <a
+                class="exhibition-link"
+                href="https://www.artrabbit.com/events/beyond-boundaries-2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View exhibition
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="exhibition-link-separator" aria-hidden="true">·</span>
+              <a
+                class="exhibition-link"
+                href="https://www.instagram.com/p/Dc4JtBUCFZv/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram announcement
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="exhibition-proof">
+            <app-image-lightbox
+              [images]="beyondBoundariesImages"
+              ariaLabel="Beyond Boundaries exhibition documentation"
+            />
+          </div>
+        </div>
       </div>
       <div class="cv-row">
         <div>2021</div>

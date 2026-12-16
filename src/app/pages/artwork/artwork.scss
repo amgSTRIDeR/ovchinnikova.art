@@ -115,6 +115,30 @@
     }
   }
 
+  .artwork-content-with-long-description {
+    @media (width >= 1000px) {
+      min-height: 0;
+      max-height: 100dvh;
+      overflow-y: auto;
+    }
+
+    .artwork-description {
+      max-width: 580px;
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: left;
+
+      & p {
+        margin: 0 0 16px;
+      }
+
+      & p:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
   .artwork-heading {
     display: flex;
     justify-content: space-between;

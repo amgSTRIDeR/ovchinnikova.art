@@ -26,7 +26,7 @@
            loading="eager"
            class="artwork-image-fullscreen"/>
     }
-    <div class="artwork-content">
+    <div class="artwork-content" [class.artwork-content-with-long-description]="artwork.slug === 'he_wont_bite'">
       <header>
         <div class="artwork-heading">
           <h1>{{ artwork.title }}</h1>

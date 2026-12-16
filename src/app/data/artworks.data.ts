@@ -4,6 +4,7 @@ export interface Artwork {
   year: string;
   meta: string;
   image: string;
+  aspectRatio: number;
   alt: string;
   description: string[];
 }
@@ -15,6 +16,7 @@ export const ARTWORKS: Artwork[] = [
     year: '2026',
     meta: 'Oil on canvas · 100 × 80 cm',
     image: '/images/hold-on.webp',
+    aspectRatio: 0.800885,
     alt: 'Hold On, 2026, oil painting by Olga Ovchinnikova',
     description: [
       'Everything around her has already been destroyed: the city is burning, buildings lie in ruins, and the tripods are advancing. It seems like exactly the right moment to do something. But the heroine is not ready yet. She needs five minutes, hold on please.',
@@ -33,6 +35,7 @@ export const ARTWORKS: Artwork[] = [
     year: '2026',
     meta: 'Oil on canvas · 100 × 100 cm',
     image: '/images/they-like-you.webp',
+    aspectRatio: 1,
     alt: 'They Like You, 2026, oil painting by Olga Ovchinnikova',
     description: [
       'They’re looking at you. All of them at once. You wanted to be liked, to be accepted — but it turns out that dealing with people’s reactions, or the lack of them, isn’t easy at all.',
@@ -49,6 +52,7 @@ export const ARTWORKS: Artwork[] = [
     year: '2026',
     meta: 'Oil on canvas · 78.5 × 98.125 cm',
     image: '/images/calm-down.webp',
+    aspectRatio: 0.752212,
     alt: 'Calm Down, 2026, oil painting by Olga Ovchinnikova',
     description: [
       'At first, you think it won’t happen. And then you find yourself looking for somewhere to put your foot so you don’t fall.',
@@ -68,6 +72,7 @@ export const ARTWORKS: Artwork[] = [
     year: '2026',
     meta: 'Oil on canvas · 78.5 × 98.125 cm',
     image: '/images/overthinking.webp',
+    aspectRatio: 0.769912,
     alt: 'Overthinking, 2026, oil painting by Olga Ovchinnikova',
     description: [
       "There is no real threat yet. But the mind is already preparing for one.",
@@ -95,8 +100,18 @@ export const ARTWORKS: Artwork[] = [
     year: '2026',
     meta: 'Oil on canvas · 100 × 100 cm',
     image: '/images/he_wont_bite.webp',
+    aspectRatio: 1,
     alt: "He Won't Bite, 2026, oil painting by Olga Ovchinnikova",
     description: [
+      'This is a story about a brief truce between enemies who turn out to have struggles in common.',
+
+      "Sometimes exhaustion takes you to a strange place somewhere beyond fear. You grow so tired of fighting, hiding, avoiding trouble, anticipating danger, and constantly preparing for the worst that, at some point, even the most terrifying things stop frightening you. Not because you've become stronger or braver. You simply have no energy left to be afraid.",
+
+      'The thoughts that once haunted you begin to pass you by, as though they can no longer reach you. Something inside you stops reacting to it all.',
+
+      'You demand nothing. The desire to rest becomes stronger than the instinct to fight.',
+
+      "There is freedom in this kind of indifference. Ignoring reality becomes the only way to keep existing within it, and you step outside the role you've been playing.",
     ],
   },
 ];

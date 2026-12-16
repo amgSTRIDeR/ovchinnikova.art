@@ -15,29 +15,33 @@
         everything familiar begins to collapse. Sometimes we are stronger than we think.</p>
     </div>
 
-    <div class="artwork-grid">
-      @for (artwork of artworks; track artwork.slug) {
-        <article class="artwork-card">
-          <button (pointerenter)="preloadArtwork(artwork.image)" [attr.data-artwork]="artwork.slug"
-                  [routerLink]="['/artworks', artwork.slug]"
-                  aria-label="Open {{artwork.title}} artwork details" class="artwork-open" type="button">
+    <div #artworkGrid class="artwork-grid">
+      @for (row of artworkRows; track $index) {
+        <div class="artwork-row">
+          @for (item of row.items; track item.artwork.slug) {
+            <article class="artwork-card" [style.width.px]="item.width">
+              <button (pointerenter)="preloadArtwork(item.artwork.image)" [attr.data-artwork]="item.artwork.slug"
+                      [routerLink]="['/artworks', item.artwork.slug]"
+                      aria-label="Open {{item.artwork.title}} artwork details" class="artwork-open" type="button">
                 <span class="artwork-image-frame">
-                  <img
-                    appImageFade
-                    [alt]="artwork.alt"
-                    [attr.sizes]="galleryImageSizes"
-                    [attr.srcset]="imageSrcset(artwork.image)"
-                    [src]="artwork.image.replace('.webp', '-560w.webp')"
-                    decoding="async"
-                    loading="eager"
-                  />
+                  <img appImageFade
+                       [alt]="item.artwork.alt"
+                       [attr.sizes]="item.width + 'px'"
+                       [attr.srcset]="imageSrcset(item.artwork.image)"
+                       [src]="item.artwork.image.replace('.webp', '-560w.webp')"
+                       [style.height.px]="row.height"
+                       decoding="async"
+                       loading="eager"
+                  >
                 </span>
-          </button>
-          <div class="artwork-info">
-            <div class="artwork-title-row"><h3>{{ artwork.title }}</h3><span>{{ artwork.year }}</span></div>
-            <div class="artwork-meta">{{ artwork.meta }}</div>
-          </div>
-        </article>
+              </button>
+              <div class="artwork-info">
+                <div class="artwork-title-row"><h3>{{ item.artwork.title }}</h3><span>{{ item.artwork.year }}</span></div>
+                <div class="artwork-meta">{{ item.artwork.meta }}</div>
+              </div>
+            </article>
+          }
+        </div>
       }
     </div>
   </div>
