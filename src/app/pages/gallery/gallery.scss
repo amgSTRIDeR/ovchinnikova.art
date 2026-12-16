@@ -66,18 +66,27 @@
   }
 
   .artwork-grid {
-    display: grid;
-    grid-template-columns:repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
+    gap: 28px
+  }
+
+  .artwork-row {
+    display: flex;
+    align-items: flex-start;
     gap: 28px
   }
 
   .artwork-card {
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 14px
   }
 
   .artwork-open {
+    display: block;
+    width: 100%;
     background: none;
     border: 0;
     padding: 0;
@@ -88,26 +97,23 @@
   .artwork-image-frame {
     position: relative;
     display: block;
+    width: 100%;
     background: #f1eeea;
     overflow: hidden;
-    aspect-ratio: 4/5;
   }
 
   .artwork-image-frame img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: opacity .45s ease, transform .35s ease
-  }
-
-  .artwork-open:hover .artwork-image-frame img {
-    transform: scale(1.02)
+    object-fit: contain;
+    transition: opacity .45s ease
   }
 
   .artwork-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    width: 100%;
     padding-right: 8px
   }
 
@@ -141,9 +147,6 @@
       font-size: 72px
     }
 
-    .artwork-grid {
-      grid-template-columns:repeat(2, minmax(0, 1fr))
-    }
   }
 
   @media (width <= 820px) {
@@ -162,9 +165,6 @@
       font-size: 46px
     }
 
-    .artwork-grid {
-      grid-template-columns:1fr
-    }
     .artwork-title-row h3 {
       font-size: 28px
     }
