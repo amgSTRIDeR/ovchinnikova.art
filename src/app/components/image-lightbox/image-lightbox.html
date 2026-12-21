@@ -71,7 +71,20 @@
           decoding="async"
           loading="eager"
         />
-        <p class="lightbox-caption">{{ activeImage.label }}</p>
+        <p class="lightbox-caption">
+          @if (activeLink; as link) {
+            <a
+              class="lightbox-caption-link"
+              [href]="link.href"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ activeImage.label }}&nbsp;<span aria-hidden="true">↗</span>
+            </a>
+          } @else {
+            {{ activeImage.label }}
+          }
+        </p>
       </div>
 
       @if (images.length > 1) {
@@ -89,10 +102,23 @@
             {{ activeIndex + 1 }} / {{ images.length }}
           </span>
 
+          <div class="lightbox-strip">
+          @if (canScrollStripBack) {
+            <button
+              class="lightbox-strip-arrow lightbox-strip-arrow-prev"
+              type="button"
+              aria-label="Scroll thumbnails back"
+              (click)="scrollStrip(-1)"
+            >
+              <span aria-hidden="true">‹</span>
+            </button>
+          }
+
           <div
             class="lightbox-dialog-thumbnails"
             role="group"
             [attr.aria-label]="'Choose an image in ' + ariaLabel"
+            (scroll)="updateStripArrows()"
           >
             @for (image of images; track image.src; let index = $index) {
               <button
@@ -106,6 +132,18 @@
                 <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async" />
               </button>
             }
+          </div>
+
+          @if (canScrollStripForward) {
+            <button
+              class="lightbox-strip-arrow lightbox-strip-arrow-next"
+              type="button"
+              aria-label="Scroll thumbnails forward"
+              (click)="scrollStrip(1)"
+            >
+              <span aria-hidden="true">›</span>
+            </button>
+          }
           </div>
         </div>
       }

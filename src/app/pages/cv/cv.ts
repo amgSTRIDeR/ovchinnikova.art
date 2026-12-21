@@ -29,12 +29,35 @@ export class Cv {
       label: 'Colour and Mood on Artsy — about the exhibition',
     },
     {
+      src: '/images/colour-mood-artsy-works.webp',
+      alt: 'He won\'t bite, Overthinking and Hold On by Olga Ovchinnikova in the Colour and Mood exhibition on Artsy',
+      label: 'Colour and Mood on Artsy — exhibited works',
+    },
+    {
       src: '/images/colour-mood-artsy-he-wont-bite.webp',
       alt: 'He won\'t bite by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
       label: 'He won\'t bite on Artsy',
       link: {
         href: 'https://www.artsy.net/artwork/olga-ovchinnikova-he-wont-bite',
         label: 'He won\'t bite on Artsy',
+      },
+    },
+    {
+      src: '/images/colour-mood-artsy-overthinking.webp',
+      alt: 'Overthinking by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
+      label: 'Overthinking on Artsy',
+      link: {
+        href: 'https://www.artsy.net/artwork/olga-ovchinnikova-overthinking',
+        label: 'Overthinking on Artsy',
+      },
+    },
+    {
+      src: '/images/colour-mood-artsy-hold-on.webp',
+      alt: 'Hold On by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
+      label: 'Hold On on Artsy',
+      link: {
+        href: 'https://www.artsy.net/artwork/olga-ovchinnikova-hold-on',
+        label: 'Hold On on Artsy',
       },
     },
     {
@@ -45,6 +68,49 @@ export class Cv {
         href: 'https://art.globalpainters.net/olga-ovchinnikova/',
         label: 'Artist profile on AGOP ART',
       },
+    },
+    {
+      src: '/images/colour-mood-agop-exhibition.webp',
+      alt: 'Colour and Mood exhibition page on AGOP ART with Hold On by Olga Ovchinnikova as the cover',
+      label: 'Colour and Mood on AGOP ART',
+      link: {
+        href: 'https://art.globalpainters.net/colour-and-mood/',
+        label: 'Exhibition on AGOP ART',
+      },
+    },
+    {
+      src: '/images/colour-mood-agop-catalogue.webp',
+      alt: 'Colour and Mood exhibition catalogue preview on AGOP ART with Hold On on the cover',
+      label: 'Colour and Mood on AGOP ART — exhibition catalogue',
+    },
+    {
+      src: '/images/colour-mood-agop-archive.webp',
+      alt: 'AGOP online exhibitions archive featuring Colour and Mood with Hold On by Olga Ovchinnikova',
+      label: 'Colour and Mood on AGOP ART — online exhibitions',
+    },
+    {
+      src: '/images/colour-mood-catalogue-01.webp',
+      alt: 'Colour and Mood exhibition catalogue cover with Hold On by Olga Ovchinnikova',
+      label: 'Exhibition catalogue — cover',
+      link: {
+        href: '/docs/Colour-and-Mood-Catalogue-Olga-Ovchinnikova.pdf',
+        label: 'Exhibition catalogue',
+      },
+    },
+    {
+      src: '/images/colour-mood-catalogue-02.webp',
+      alt: 'Colour and Mood exhibition catalogue introduction',
+      label: 'Exhibition catalogue — introduction',
+    },
+    {
+      src: '/images/colour-mood-catalogue-03.webp',
+      alt: 'Colour and Mood exhibition catalogue list of participating artists',
+      label: 'Exhibition catalogue — participating artists',
+    },
+    {
+      src: '/images/colour-mood-catalogue-21.webp',
+      alt: 'Colour and Mood exhibition catalogue page about Olga Ovchinnikova with He won\'t bite, Hold On and Overthinking',
+      label: 'Exhibition catalogue — Olga Ovchinnikova',
     },
     {
       src: '/images/colour-mood-certificate.webp',

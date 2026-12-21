@@ -1,4 +1,4 @@
-import {Component, ElementRef, HostListener, Input, OnDestroy, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, ElementRef, HostListener, inject, Input, OnDestroy, ViewChild} from '@angular/core';
 
 export interface LightboxImage {
   src: string;
@@ -29,7 +29,10 @@ export class ImageLightbox implements OnDestroy {
 
   activeIndex = 0;
   isOpen = false;
+  canScrollStripBack = false;
+  canScrollStripForward = false;
 
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private previousFocus: HTMLElement | null = null;
   private previousBodyOverflow = '';
   private touchStartX: number | null = null;
@@ -51,6 +54,13 @@ export class ImageLightbox implements OnDestroy {
     return groups;
   }
 
+  /** Link of the card the active image belongs to. */
+  get activeLink(): LightboxImage['link'] {
+    return this.groups.find((group) =>
+      group.items.some((item) => item.index === this.activeIndex),
+    )?.link;
+  }
+
   get activeImage(): LightboxImage {
     return this.images[this.activeIndex];
   }
@@ -69,6 +79,7 @@ export class ImageLightbox implements OnDestroy {
     this.isOpen = true;
 
     queueMicrotask(() => this.dialog?.nativeElement.querySelector<HTMLElement>('[data-dialog-close]')?.focus());
+    this.scrollActiveThumbnailIntoView('auto');
   }
 
   close(): void {
@@ -83,6 +94,7 @@ export class ImageLightbox implements OnDestroy {
 
   select(index: number): void {
     this.activeIndex = this.normalizeIndex(index);
+    this.scrollActiveThumbnailIntoView('smooth');
   }
 
   previous(): void {
@@ -155,6 +167,43 @@ export class ImageLightbox implements OnDestroy {
     if (this.isOpen) {
       document.body.style.overflow = this.previousBodyOverflow;
     }
+  }
+
+  /** Centres the active thumbnail in the dialog strip once the view has updated. */
+  private scrollActiveThumbnailIntoView(behavior: ScrollBehavior): void {
+    requestAnimationFrame(() => {
+      const strip = this.getStrip();
+      const active = strip?.querySelector<HTMLElement>('.lightbox-thumbnail.active');
+
+      if (!strip || !active) {
+        return;
+      }
+
+      strip.scrollTo({
+        left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2,
+        behavior,
+      });
+      this.updateStripArrows();
+    });
+  }
+
+  /** Scrolls the dialog thumbnail strip by most of its visible width. */
+  scrollStrip(direction: 1 | -1): void {
+    const strip = this.getStrip();
+    strip?.scrollBy({left: direction * strip.clientWidth * 0.8, behavior: 'smooth'});
+  }
+
+  /** Shows the strip arrows only when there are thumbnails hidden on that side. */
+  updateStripArrows(): void {
+    const strip = this.getStrip();
+
+    this.canScrollStripBack = !!strip && strip.scrollLeft > 1;
+    this.canScrollStripForward = !!strip && strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+    this.changeDetector.markForCheck();
+  }
+
+  private getStrip(): HTMLElement | null | undefined {
+    return this.dialog?.nativeElement.querySelector<HTMLElement>('.lightbox-dialog-thumbnails');
   }
 
   private normalizeIndex(index: number): number {

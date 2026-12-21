@@ -7,13 +7,32 @@
 .lightbox-thumbnails {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lightbox-card-row-gap, 18px) var(--lightbox-card-gap, 14px);
+  gap: var(--lightbox-card-row-gap, 18px) var(--lightbox-card-gap, 10px);
   align-items: flex-start;
 }
 
 .lightbox-dialog-thumbnails {
+  position: relative;
   display: flex;
   gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // Centred while everything fits, scrollable from the first item once it doesn't.
+  > :first-child {
+    margin-left: auto;
+  }
+
+  > :last-child {
+    margin-right: auto;
+  }
 }
 
 .lightbox-item {
@@ -55,7 +74,7 @@
     display: block;
     width: auto;
     max-width: none;
-    height: var(--lightbox-thumbnail-height, 104px);
+    height: var(--lightbox-thumbnail-height, 100px);
     border-radius: 2px;
     background: #fff;
     box-shadow: 0 1px 3px rgba(23, 21, 19, .08);
@@ -104,6 +123,51 @@
     height: 100%;
     object-fit: contain;
   }
+}
+
+.lightbox-strip {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.lightbox-strip-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid $line;
+  border-radius: 50%;
+  background: $surface;
+  box-shadow: 0 1px 4px rgba(23, 21, 19, .12);
+  color: $text;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: border-color .2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $muted;
+  }
+
+  span {
+    margin-top: -2px;
+  }
+}
+
+.lightbox-strip-arrow-prev {
+  left: -6px;
+}
+
+.lightbox-strip-arrow-next {
+  right: -6px;
 }
 
 .lightbox-dialog-thumbnails > .lightbox-thumbnail {
@@ -168,6 +232,26 @@
   text-align: center;
 }
 
+.lightbox-caption-link {
+  color: $text;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: $line-strong;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $hover;
+    text-decoration-color: currentColor;
+  }
+
+  span {
+    font-size: 11px;
+  }
+}
+
 .lightbox-close,
 .lightbox-arrow {
   display: grid;
@@ -216,6 +300,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
   gap: 10px;
   padding-top: 12px;
 }
