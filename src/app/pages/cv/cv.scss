@@ -159,8 +159,8 @@
   @media (width > 1100px) {
     .exhibition-content-side {
       display: grid;
-      grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-      gap: 30px;
+      grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
+      gap: 80px;
     }
   }
 
