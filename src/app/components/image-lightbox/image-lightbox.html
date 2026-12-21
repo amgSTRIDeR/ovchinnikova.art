@@ -1,13 +1,29 @@
 <div class="lightbox-thumbnails" role="group" [attr.aria-label]="ariaLabel">
-  @for (image of images; track image.src; let index = $index) {
-    <button
-      class="lightbox-thumbnail"
-      type="button"
-      [attr.aria-label]="'Open ' + image.label"
-      (click)="open(index)"
-    >
-      <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async" />
-    </button>
+  @for (group of groups; track group.items[0].image.src) {
+    <div class="lightbox-item">
+      <div class="lightbox-card">
+        @for (item of group.items; track item.image.src) {
+          <button
+            class="lightbox-card-image"
+            type="button"
+            [attr.aria-label]="'Open ' + item.image.label"
+            (click)="open(item.index)"
+          >
+            <img [src]="item.image.src" [alt]="item.image.alt" loading="lazy" decoding="async" />
+          </button>
+        }
+      </div>
+      @if (group.link) {
+        <a
+          class="lightbox-item-link"
+          [href]="group.link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ group.link.label }}&nbsp;<span aria-hidden="true">↗</span>
+        </a>
+      }
+    </div>
   }
 </div>
 

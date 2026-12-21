@@ -13,11 +13,59 @@ import {
   templateUrl: './cv.html',
 })
 export class Cv {
+  readonly colourMoodImages: LightboxImage[] = [
+    {
+      src: '/images/colour-mood-artsy-show.webp',
+      alt: 'Colour and Mood exhibition page on Artsy with Hold On by Olga Ovchinnikova on the exhibition poster',
+      label: 'Colour and Mood on Artsy',
+      link: {
+        href: 'https://www.artsy.net/show/association-of-global-online-painters-colour-and-mood',
+        label: 'Exhibition on Artsy',
+      },
+    },
+    {
+      src: '/images/colour-mood-artsy-about.webp',
+      alt: 'Colour and Mood press release on Artsy naming Hold On by Olga Ovchinnikova as the cover artwork',
+      label: 'Colour and Mood on Artsy — about the exhibition',
+    },
+    {
+      src: '/images/colour-mood-artsy-he-wont-bite.webp',
+      alt: 'He won\'t bite by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
+      label: 'He won\'t bite on Artsy',
+      link: {
+        href: 'https://www.artsy.net/artwork/olga-ovchinnikova-he-wont-bite',
+        label: 'He won\'t bite on Artsy',
+      },
+    },
+    {
+      src: '/images/colour-mood-artist-profile.webp',
+      alt: 'Olga Ovchinnikova artist profile on AGOP ART with works from the Colour and Mood exhibition',
+      label: 'Artist profile on AGOP ART',
+      link: {
+        href: 'https://art.globalpainters.net/olga-ovchinnikova/',
+        label: 'Artist profile on AGOP ART',
+      },
+    },
+    {
+      src: '/images/colour-mood-certificate.webp',
+      alt: 'Certificate of participation in the Colour and Mood international online exhibition by AGOP',
+      label: 'Certificate of Participation',
+      link: {
+        href: '/docs/AGOP-CM-C9A7F0BE2635.pdf',
+        label: 'Certificate of Participation',
+      },
+    },
+  ];
+
   readonly exhibitionImages: LightboxImage[] = [
     {
       src: '/images/wing-flight-artwork.jpg',
       alt: 'Not ready yet by Olga Ovchinnikova, exhibited in Wings, Birds and Flight 2026',
       label: 'Exhibition catalogue — artwork',
+      link: {
+        href: 'https://www.no35gallery.co.uk/group-exhibitions/wing-3',
+        label: 'Artwork in catalogue',
+      },
     },
     {
       src: '/images/wing-flight-artist-profile.jpg',
@@ -28,6 +76,10 @@ export class Cv {
       src: '/images/wing-flight-certificate.png',
       alt: 'Certificate of participation in Wings, Birds and Flight International Exhibition 2026',
       label: 'Certificate of participation',
+      link: {
+        href: '/images/wing-flight-certificate.png',
+        label: 'Certificate of Participation',
+      },
     },
   ];
 
@@ -36,11 +88,19 @@ export class Cv {
       src: '/images/bb.webp',
       alt: 'Beyond Boundaries exhibition poster with artwork, exhibition details and participant list',
       label: 'Beyond Boundaries exhibition documentation',
+      link: {
+        href: 'https://www.instagram.com/p/Dc4JtBUCFZv/',
+        label: 'Instagram announcement',
+      },
     },
     {
       src: '/images/bb-details.webp',
       alt: 'Beyond Boundaries exhibition details with dates, venue and organiser',
       label: 'Beyond Boundaries exhibition details',
+      link: {
+        href: 'https://www.artrabbit.com/events/beyond-boundaries-2026',
+        label: 'About on ArtRabbit',
+      },
     },
     {
       src: '/images/bb-about.webp',

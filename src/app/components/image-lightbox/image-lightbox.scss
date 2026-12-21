@@ -4,20 +4,79 @@
   display: block;
 }
 
-.lightbox-thumbnails,
+.lightbox-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lightbox-card-row-gap, 18px) var(--lightbox-card-gap, 14px);
+  align-items: flex-start;
+}
+
 .lightbox-dialog-thumbnails {
   display: flex;
-  gap: var(--lightbox-thumbnail-gap, 6px);
+  gap: 6px;
 }
 
-.lightbox-thumbnails {
-  flex-wrap: var(--lightbox-thumbnail-wrap, nowrap);
+.lightbox-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min-content;
 }
 
-.lightbox-thumbnails > .lightbox-thumbnail {
-  width: var(--lightbox-thumbnail-width, 54px);
-  height: var(--lightbox-thumbnail-height, 44px);
-  flex: 0 0 var(--lightbox-thumbnail-width, 54px);
+.lightbox-card {
+  display: flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: var(--lightbox-card-padding, 12px);
+  border-radius: 8px;
+  background: #f3efeb;
+  transition: background-color .2s ease;
+
+  &:hover,
+  &:focus-within {
+    background: #ece7e1;
+  }
+}
+
+.lightbox-card-image {
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 1px solid $muted;
+    outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: var(--lightbox-thumbnail-height, 104px);
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(23, 21, 19, .08);
+  }
+}
+
+.lightbox-item-link {
+  padding: 0 6px;
+  color: $muted;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $text;
+  }
+
+  span {
+    font-size: 12px;
+  }
 }
 
 .lightbox-thumbnail {

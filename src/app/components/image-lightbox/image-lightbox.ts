@@ -4,6 +4,15 @@ export interface LightboxImage {
   src: string;
   alt: string;
   label: string;
+  link?: {
+    href: string;
+    label: string;
+  };
+}
+
+interface LightboxGroup {
+  link?: LightboxImage['link'];
+  items: {image: LightboxImage; index: number}[];
 }
 
 @Component({
@@ -24,6 +33,23 @@ export class ImageLightbox implements OnDestroy {
   private previousFocus: HTMLElement | null = null;
   private previousBodyOverflow = '';
   private touchStartX: number | null = null;
+
+  /** Images without their own link share a card with the preceding image. */
+  get groups(): LightboxGroup[] {
+    const groups: LightboxGroup[] = [];
+
+    this.images.forEach((image, index) => {
+      const previous = groups[groups.length - 1];
+
+      if (!image.link && previous) {
+        previous.items.push({image, index});
+      } else {
+        groups.push({link: image.link, items: [{image, index}]});
+      }
+    });
+
+    return groups;
+  }
 
   get activeImage(): LightboxImage {
     return this.images[this.activeIndex];
