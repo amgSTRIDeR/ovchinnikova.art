@@ -13,6 +13,48 @@ import {
   templateUrl: './cv.html',
 })
 export class Cv {
+  readonly newBeginningsImages: LightboxImage[] = [
+    {
+      src: '/images/new-beginnings-poster.webp',
+      alt: "New Beginnings 2027 announcement by Manhattan Arts International with He won't bite by Olga Ovchinnikova",
+      label: 'New Beginnings exhibition announcement',
+      link: {
+        href: 'https://manhattanarts.com/about-our-new-beginnings-2027-online-exhibition/',
+        label: 'Exhibition on Manhattan Arts',
+      },
+    },
+    {
+      src: '/images/new-beginnings-instagram.webp',
+      alt: 'Manhattan Arts International curator Renee Phillips announcing New Beginnings 2027 on Instagram',
+      label: 'New Beginnings announcement on Instagram',
+      link: {
+        href: 'https://www.instagram.com/p/Dg3DWRQKz-8/',
+        label: 'Announcement on Instagram',
+      },
+    },
+  ];
+
+  readonly newLightImages: LightboxImage[] = [
+    {
+      src: '/images/new-light-poster.webp',
+      alt: "New Light exhibition poster from A² Gallery with He won't bite by Olga Ovchinnikova",
+      label: 'New Light exhibition poster',
+      link: {
+        href: 'https://asquaredgallery.art',
+        label: 'Exhibition on A² Gallery',
+      },
+    },
+    {
+      src: '/images/new-light-certificate.webp',
+      alt: 'Certificate of participation in New Light international online exhibition, A² Gallery',
+      label: 'Certificate of participation',
+      link: {
+        href: '/docs/New-Light-Certificate-Olga-Ovchinnikova.pdf',
+        label: 'Certificate of Participation',
+      },
+    },
+  ];
+
   readonly colourMoodImages: LightboxImage[] = [
     {
       src: '/images/colour-mood-artsy-show.webp',
