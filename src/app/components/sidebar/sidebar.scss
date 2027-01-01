@@ -29,6 +29,16 @@
     color: $muted;
   }
 
+  .tagline {
+    max-width: 180px;
+    margin: 14px 0 0;
+    font-family: $serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.25;
+    color: $text;
+  }
+
   .nav {
     display: flex;
     flex-direction: column;
