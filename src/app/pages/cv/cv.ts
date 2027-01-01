@@ -16,7 +16,7 @@ export class Cv {
   readonly newBeginningsImages: LightboxImage[] = [
     {
       src: '/images/new-beginnings-poster.webp',
-      alt: "New Beginnings 2027 announcement by Manhattan Arts International with He won't bite by Olga Ovchinnikova",
+      alt: "New Beginnings 2027 announcement by Manhattan Arts International with He Won't Bite by Olga Ovchinnikova",
       label: 'New Beginnings exhibition announcement',
       link: {
         href: 'https://manhattanarts.com/about-our-new-beginnings-2027-online-exhibition/',
@@ -37,7 +37,7 @@ export class Cv {
   readonly newLightImages: LightboxImage[] = [
     {
       src: '/images/new-light-poster.webp',
-      alt: "New Light exhibition poster from A² Gallery with He won't bite by Olga Ovchinnikova",
+      alt: "New Light exhibition poster from A² Gallery with He Won't Bite by Olga Ovchinnikova",
       label: 'New Light exhibition poster',
       link: {
         href: 'https://asquaredgallery.art',
@@ -72,16 +72,16 @@ export class Cv {
     },
     {
       src: '/images/colour-mood-artsy-works.webp',
-      alt: 'He won\'t bite, Overthinking and Hold On by Olga Ovchinnikova in the Colour and Mood exhibition on Artsy',
+      alt: 'He Won\'t Bite, Overthinking and Hold On by Olga Ovchinnikova in the Colour and Mood exhibition on Artsy',
       label: 'Colour and Mood on Artsy — exhibited works',
     },
     {
       src: '/images/colour-mood-artsy-he-wont-bite.webp',
-      alt: 'He won\'t bite by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
-      label: 'He won\'t bite on Artsy',
+      alt: 'He Won\'t Bite by Olga Ovchinnikova on Artsy, shown in the Colour and Mood exhibition',
+      label: 'He Won\'t Bite on Artsy',
       link: {
         href: 'https://www.artsy.net/artwork/olga-ovchinnikova-he-wont-bite',
-        label: 'He won\'t bite on Artsy',
+        label: 'He Won\'t Bite on Artsy',
       },
     },
     {
@@ -151,7 +151,7 @@ export class Cv {
     },
     {
       src: '/images/colour-mood-catalogue-21.webp',
-      alt: 'Colour and Mood exhibition catalogue page about Olga Ovchinnikova with He won\'t bite, Hold On and Overthinking',
+      alt: 'Colour and Mood exhibition catalogue page about Olga Ovchinnikova with He Won\'t Bite, Hold On and Overthinking',
       label: 'Exhibition catalogue — Olga Ovchinnikova',
     },
     {
