@@ -173,10 +173,67 @@
 
   .artwork-meta {
     margin-top: 12px;
+    font-size: 13px;
+    color: $muted;
+  }
+
+  .artwork-sale {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
     padding-bottom: 20px;
     border-bottom: 1px solid $line;
     font-size: 13px;
     color: $muted;
+  }
+
+  .artwork-sale-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+  }
+
+  .artwork-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: $text;
+  }
+
+  .artwork-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6f8f6a;
+  }
+
+  .artwork-status.in-progress::before {
+    background: #c2a05a;
+  }
+
+  .artwork-price {
+    color: $text;
+    font-weight: 500;
+  }
+
+  .artwork-sale-note {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .artwork-enquire {
+    align-self: flex-start;
+    color: $text;
+    text-decoration: underline;
+    text-decoration-color: $line-strong;
+    text-underline-offset: 3px;
+  }
+
+  .artwork-enquire:hover {
+    text-decoration-color: currentColor;
   }
 
   .artwork-description {

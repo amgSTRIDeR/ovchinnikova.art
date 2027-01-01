@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, ElementRef, HostListener, inject, ViewChild} from '@angular/core';
-import {Artwork, ARTWORKS} from '../../data/artworks.data';
+import {Artwork, ARTWORKS, AVAILABILITY_LABELS} from '../../data/artworks.data';
 import {RouterLink} from '@angular/router';
 import {Meta} from '@angular/platform-browser';
 import {ImageFadeDirective} from '../../directives/image-fade.directive';
@@ -26,6 +26,7 @@ interface GalleryRow {
 })
 export class Gallery implements AfterViewInit {
   artworks: Artwork[] = ARTWORKS;
+  readonly availabilityLabels = AVAILABILITY_LABELS;
   @ViewChild('artworkGrid') private artworkGrid?: ElementRef<HTMLElement>;
   artworkRows: GalleryRow[] = [];
 

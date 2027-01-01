@@ -1,8 +1,17 @@
+export type ArtworkAvailability = 'available' | 'in-progress';
+
+export const AVAILABILITY_LABELS: Record<ArtworkAvailability, string> = {
+  available: 'Available',
+  'in-progress': 'Coming soon',
+};
+
 export interface Artwork {
   slug: string;
   title: string;
   year: string;
   meta: string;
+  availability: ArtworkAvailability;
+  price: string;
   image: string;
   aspectRatio: number;
   alt: string;
@@ -14,7 +23,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'hold-on',
     title: 'Hold On',
     year: '2026',
-    meta: 'Oil on canvas · 100 × 80 cm',
+    meta: 'Oil on linen · 100 × 80 cm',
+    availability: 'available',
+    price: '$1,000',
     image: '/images/hold-on.webp',
     aspectRatio: 0.800885,
     alt: 'Hold On, 2026, oil painting by Olga Ovchinnikova',
@@ -33,7 +44,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'they-like-you',
     title: 'They Like You',
     year: '2026',
-    meta: 'Oil on canvas · 100 × 100 cm',
+    meta: 'Oil on linen · 100 × 100 cm',
+    availability: 'in-progress',
+    price: '$1,000',
     image: '/images/they-like-you.webp',
     aspectRatio: 1,
     alt: 'They Like You, 2026, oil painting by Olga Ovchinnikova',
@@ -50,7 +63,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'calm-down',
     title: 'Calm Down',
     year: '2026',
-    meta: 'Oil on canvas · 78.5 × 98.125 cm',
+    meta: 'Oil on linen · 78.5 × 98.125 cm',
+    availability: 'available',
+    price: '$1,000',
     image: '/images/calm-down.webp',
     aspectRatio: 0.752212,
     alt: 'Calm Down, 2026, oil painting by Olga Ovchinnikova',
@@ -70,7 +85,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'overthinking',
     title: 'Overthinking',
     year: '2026',
-    meta: 'Oil on canvas · 78.5 × 98.125 cm',
+    meta: 'Oil on linen · 78.5 × 98.125 cm',
+    availability: 'available',
+    price: '$1,000',
     image: '/images/overthinking.webp',
     aspectRatio: 0.769912,
     alt: 'Overthinking, 2026, oil painting by Olga Ovchinnikova',
@@ -98,7 +115,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'he_wont_bite',
     title: "He Won't Bite",
     year: '2026',
-    meta: 'Oil on canvas · 100 × 100 cm',
+    meta: 'Oil on linen · 100 × 100 cm',
+    availability: 'available',
+    price: '$1,000',
     image: '/images/he_wont_bite.webp',
     aspectRatio: 1,
     alt: "He Won't Bite, 2026, oil painting by Olga Ovchinnikova",

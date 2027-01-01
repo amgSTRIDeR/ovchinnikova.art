@@ -38,6 +38,13 @@
               <div class="artwork-info">
                 <div class="artwork-title-row"><h3>{{ item.artwork.title }}</h3><span>{{ item.artwork.year }}</span></div>
                 <div class="artwork-meta">{{ item.artwork.meta }}</div>
+                <div class="artwork-sale">
+                  <span class="artwork-status" [class.in-progress]="item.artwork.availability === 'in-progress'">{{ availabilityLabels[item.artwork.availability] }}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{{ item.artwork.price }}</span>
+                  <span aria-hidden="true">·</span>
+                  <a class="artwork-enquire" routerLink="/contact">Enquire</a>
+                </div>
               </div>
             </article>
           }
